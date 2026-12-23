@@ -1,14 +1,5 @@
-NPP/
-BURNT/
-*.xlsx
-*.shp
-*.shx
-*.dbf
-*.prj
-*.cpg
-*.sbn
-*.sbx
-*.shp.xml
 *.sr.lock
-*.qmd
+*.shp.xml
 ~$*
+__pycache__/
+*.py[cod]

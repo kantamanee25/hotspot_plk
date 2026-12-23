@@ -406,9 +406,12 @@
   async function layerData(type, year) {
     const key = `${type}:${year || "all"}`;
     if (!state.layerCache.has(key)) {
-      const params = new URLSearchParams({ resource: "layer", type });
-      if (year) params.set("year", year);
-      state.layerCache.set(key, getJson(`api.php?${params.toString()}`));
+      const layerFiles = {
+        boundary: "boundary.geojson",
+        recurring: "recurring_hotspots.geojson"
+      };
+      const file = layerFiles[type] || `${type}_${year}.geojson`;
+      state.layerCache.set(key, getJson(`data/maps/${file}`));
     }
     try {
       return await state.layerCache.get(key);
@@ -743,7 +746,7 @@
       return;
     }
     try {
-      state.dashboard = await getJson("api.php?resource=dashboard");
+      state.dashboard = await getJson("data/dashboard.json");
       if (!state.dashboard.years || state.dashboard.years.length === 0) throw new Error("ไม่พบข้อมูลสถิติ");
       const years = state.dashboard.years;
       state.selectedYear = years[0].year;
