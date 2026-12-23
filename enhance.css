@@ -1,0 +1,50 @@
+/* ส่วนหัว: ท้องฟ้ายามค่ำกับแสงไฟที่ขอบ */
+.topbar { background: #0f302a; }
+.intro { padding: 26px 30px; margin: 0 0 14px; border-radius: 18px; color: #fff;
+  background: radial-gradient(ellipse 45% 90% at 85% 115%, rgba(245,139,52,.6), transparent),
+    radial-gradient(ellipse 30% 60% at 62% 120%, rgba(223,79,57,.45), transparent), #123c35; }
+.intro h1 { color: #fff; }
+.intro h1 span { color: #ffb45e; }
+.intro .eyebrow { color: #d7ed9b; letter-spacing: 0; font-size: 12px; }
+.intro-copy, .intro .year-control { color: #d0e0d9; }
+
+/* แถบเลือกปี ติดขอบบนเมื่อเลื่อนหน้า */
+.year-strip { position: sticky; top: 8px; z-index: 1100; display: flex; gap: 6px; margin-bottom: 14px; padding: 6px;
+  border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.95); box-shadow: 0 6px 20px rgba(18,60,53,.1); }
+.year-strip button { border: 0; border-radius: 9px; cursor: pointer; font: inherit; color: var(--ink-soft); background: transparent; }
+.year-chip { flex: 1; min-width: 0; padding: 7px 4px 6px; display: grid; gap: 4px; justify-items: center; font-weight: 600 !important; }
+.year-chip i { width: 70%; height: 4px; border-radius: 4px; background: #eef1ef; overflow: hidden; }
+.year-chip i b { display: block; height: 100%; background: linear-gradient(90deg, #f2b84b, #df634d); }
+.year-chip:hover { background: var(--green-pale) !important; }
+.year-strip .year-chip[aria-pressed="true"] { background: var(--green-dark); color: #fff; }
+.year-strip .play-button { padding: 0 16px; background: #fff0dd; color: #9a5311; font-weight: 700; white-space: nowrap; }
+
+/* การ์ดตัวเลข */
+.kpi-card { border-top: 4px solid var(--green); transition: transform .18s, box-shadow .18s; }
+.kpi-hotspot { border-top-color: var(--orange); }
+.kpi-burned { border-top-color: var(--red); }
+.kpi-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(18,60,53,.12); }
+.kpi-value { font-size: 38px; font-variant-numeric: tabular-nums; }
+.kpi-text { font-size: 26px; }
+.kpi-foot { font-size: 11px; }
+[data-trend="up"] { color: #b83f2b; font-weight: 600; }
+[data-trend="down"] { color: #137052; font-weight: 600; }
+
+.panel { transition: border-color .2s; }
+.panel:hover { border-color: #b9d3c8; }
+#hotspot-chart, #burned-chart { cursor: pointer; }
+.pie-legend li:hover { background: var(--green-pale); }
+.district-panel { display: flex; flex-direction: column; }
+.district-chart-wrap { flex: 1; min-height: 318px; }
+
+.full-button { margin-left: auto; margin-right: 8px; padding: 5px 11px; border: 1px solid #dce7e1; border-radius: 20px; background: #fff; color: var(--green); font: inherit; font-size: 11px; cursor: pointer; }
+.map-panel:fullscreen { display: flex; flex-direction: column; overflow: auto; border-radius: 0; background: #fff; }
+.map-panel:fullscreen #map { flex: 1; height: auto; min-height: 320px; }
+
+@media (max-width: 720px) {
+  .intro { padding: 20px 18px; }
+  .year-strip { overflow-x: auto; }
+  .year-chip { flex: 1 0 54px; }
+  .year-strip .play-button { padding: 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .kpi-card, .panel { transition: none; } .kpi-card:hover { transform: none; } }
