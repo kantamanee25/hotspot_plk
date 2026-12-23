@@ -162,11 +162,6 @@
     $("top-hotspot-district").textContent = hotspotDistricts[0] ? hotspotDistricts[0].name : "ไม่มีข้อมูล";
     $("top-hotspot-count").textContent = hotspotDistricts[0] ? `${numberFormat.format(hotspotDistricts[0].hotspots)} จุดความร้อน` : "ไม่มีข้อมูลรายอำเภอ";
     $("map-year-badge").textContent = `พ.ศ. ${yearName(current.year)}`;
-    $("data-coverage").textContent = [
-      state.dashboard.coverageNote,
-      current.coverage,
-      current.areaSourceNote
-    ].filter(Boolean).join(" · ");
     renderDistrictChart();
     renderPieCharts();
     renderTemporalCharts();
@@ -513,8 +508,8 @@
 
   function setMapStatus(hotspotCount) {
     const current = yearData(state.selectedYear);
-    const heatCount = $("toggle-hotspots").checked ? numberFormat.format(hotspotCount) : "ซ่อน";
-    const burnCount = $("toggle-burned").checked ? `${areaFormat.format(current.burnedRai)} ไร่` : "ซ่อน";
+    const heatCount = $("toggle-hotspots").checked ? numberFormat.format(hotspotCount) : "-";
+    const burnCount = $("toggle-burned").checked ? `${areaFormat.format(current.burnedRai)} ไร่` : "-";
     const recurringCount = $("toggle-recurring").checked
       ? `จุดเกิดซ้ำ ${numberFormat.format(state.dashboard.recurringHotspots)} แห่ง`
       : "";
@@ -668,7 +663,7 @@
         }
       }).addTo(state.map);
       if (state.boundary.getBounds().isValid()) state.map.fitBounds(state.boundary.getBounds(), { padding: [12, 12] });
-      L.control.layers({ "ถนน": streets, "พื้นหลังสว่าง": light }, { "ขอบเขตอำเภอ": state.boundary }, { position: "topright", collapsed: true }).addTo(state.map);
+      L.control.layers({ "แผนที่ถนน": streets, "พื้นหลังสว่าง": light }, { "ขอบเขตอำเภอ": state.boundary }, { position: "topright", collapsed: true }).addTo(state.map);
       await renderMapLayers();
       window.setTimeout(() => state.map.invalidateSize(), 100);
     } catch (error) {
@@ -755,7 +750,6 @@
       $("map-year-select").innerHTML = yearOptions;
       $("year-select").value = String(state.selectedYear);
       $("map-year-select").value = String(state.selectedYear);
-      $("data-coverage").textContent = state.dashboard.coverageNote || `ข้อมูล พ.ศ. ${yearName(years[0].year)}–${yearName(years[years.length - 1].year)}`;
       bindControls();
       updateSummary();
       renderAnnualCharts();
