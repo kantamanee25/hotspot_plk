@@ -162,6 +162,12 @@
     $("top-hotspot-district").textContent = hotspotDistricts[0] ? hotspotDistricts[0].name : "ไม่มีข้อมูล";
     $("top-hotspot-count").textContent = hotspotDistricts[0] ? `${numberFormat.format(hotspotDistricts[0].hotspots)} จุดความร้อน` : "ไม่มีข้อมูลรายอำเภอ";
     $("map-year-badge").textContent = `พ.ศ. ${yearName(current.year)}`;
+    $("top-subdistrict-year").textContent = `พ.ศ. ${yearName(current.year)}`;
+    if (state.mapHotspotYear === current.year && state.mapHotspotFeatures) {
+      renderTopSubdistricts(state.mapHotspotFeatures);
+    } else {
+      $("top-subdistrict-rows").innerHTML = '<tr><td colspan="4">กำลังโหลดข้อมูล…</td></tr>';
+    }
     renderDistrictChart();
     renderPieCharts();
     renderTemporalCharts();
@@ -326,6 +332,46 @@
     });
   }
 
+  function renderTopSubdistricts(features) {
+    const counts = new Map();
+    features.forEach((feature) => {
+      const properties = feature.properties || {};
+      const district = normalizeMapLabel(properties.district);
+      const subdistrict = normalizeMapLabel(properties.excelFields?.TB_TN);
+      if (!district || !subdistrict) return;
+      const key = `${district}\u0000${subdistrict}`;
+      const item = counts.get(key) || { district, subdistrict, count: 0 };
+      item.count += 1;
+      counts.set(key, item);
+    });
+
+    const top = [...counts.values()]
+      .sort((a, b) => b.count - a.count
+        || a.subdistrict.localeCompare(b.subdistrict, "th")
+        || a.district.localeCompare(b.district, "th"))
+      .slice(0, 5);
+    const tbody = $("top-subdistrict-rows");
+    tbody.replaceChildren();
+    if (top.length === 0) {
+      const row = tbody.insertRow();
+      const cell = row.insertCell();
+      cell.colSpan = 4;
+      cell.textContent = "ไม่พบข้อมูลตำบลในปีที่เลือก";
+      return;
+    }
+
+    top.forEach((item, index) => {
+      const row = tbody.insertRow();
+      [String(index + 1), item.subdistrict, item.district, numberFormat.format(item.count)]
+        .forEach((value) => {
+          const cell = row.insertCell();
+          cell.textContent = value;
+        });
+      row.cells[0].className = "subdistrict-rank";
+      row.cells[3].className = "subdistrict-count";
+    });
+  }
+
   function renderPieChart(chartKey, canvasId, legendId, totalId, entries, total) {
     if (state.charts[chartKey]) state.charts[chartKey].destroy();
     const labels = entries.map((entry) => entry.name);
@@ -451,6 +497,7 @@
   function updateMapFilterOptions(features, year) {
     state.mapHotspotFeatures = features;
     state.mapHotspotYear = year;
+    if (year === state.selectedYear) renderTopSubdistricts(features);
 
     const select = $("map-district-select");
     const previous = select.value;

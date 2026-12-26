@@ -125,7 +125,8 @@ h1 span { color: #ff9a4c; font-family: Georgia, serif; font-weight: 400; font-st
 .pie-count { color: var(--ink); font-size: 11px; font-weight: 600; }
 .pie-percent { min-width: 38px; color: #805d51; text-align: right; }
 .lower-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(300px, .9fr); gap: 16px; }
-.map-panel { padding-bottom: 14px; }
+.map-panel { display: flex; flex-direction: column; min-height: 0; padding-bottom: 14px; }
+.lower-side { display: grid; align-content: stretch; gap: 16px; min-width: 0; }
 .map-heading { margin-bottom: 12px; }
 .map-heading-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
 .map-year-badge { border-color: #dcebe3; background: #edf6f1; color: var(--green); font-weight: 600; }
@@ -150,7 +151,7 @@ h1 span { color: #ff9a4c; font-family: Georgia, serif; font-weight: 400; font-st
 .burned-dot { border-radius: 3px; background: #e9b33f; }
 .recurring-dot { background: #76539b; box-shadow: 0 0 0 3px #eee7f5; }
 .map-hint { margin-left: auto; color: #70837b; font-size: 11px; }
-#map { width: 100%; height: 398px; border: 1px solid #e3ebe5; border-radius: 9px; background: #edf3ee; z-index: 0; }
+#map { flex: 1 1 auto; width: 100%; height: auto; min-height: 398px; border: 1px solid #e3ebe5; border-radius: 9px; background: #edf3ee; z-index: 0; }
 .map-footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 11px; color: #667b72; font-size: 11px; line-height: 1.5; }
 .map-footer > span:first-child { display: flex; align-items: center; gap: 7px; }
 .legend-outline { width: 13px; height: 8px; border: 1px solid #c83f3f; border-radius: 2px; }
@@ -158,6 +159,16 @@ h1 span { color: #ff9a4c; font-family: Georgia, serif; font-weight: 400; font-st
 .tab-button { flex: 1; border: 0; border-radius: 7px; padding: 8px 5px; background: transparent; color: #566d7a; font-family: inherit; font-size: 11px; cursor: pointer; }
 .tab-button.is-active { background: #fff; color: #087c68; box-shadow: 0 2px 6px rgba(23,43,58,.12); font-weight: 700; }
 .district-chart-wrap { height: 318px; margin-top: 11px; }
+.subdistrict-table-wrap { margin-top: 14px; overflow-x: auto; }
+.subdistrict-table { width: 100%; border-collapse: collapse; color: var(--ink-soft); font-size: 11px; text-align: left; }
+.subdistrict-table th, .subdistrict-table td { padding: 9px 7px; border-bottom: 1px solid #edf1ee; }
+.subdistrict-table th { color: #687e74; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.subdistrict-table th:first-child, .subdistrict-table td:first-child { width: 42px; text-align: center; }
+.subdistrict-table th:last-child, .subdistrict-table td:last-child { width: 76px; text-align: right; white-space: nowrap; }
+.subdistrict-table td:nth-child(2), .subdistrict-table td:nth-child(3) { overflow-wrap: anywhere; }
+.subdistrict-table tbody tr:last-child td { border-bottom: 0; }
+.subdistrict-rank { color: var(--green); font-weight: 700; }
+.subdistrict-count { color: var(--ink); font-weight: 700; }
 .chart-note { margin: 7px 0 0; color: #687e74; font-size: 11px; line-height: 1.55; }
 .page-footer { display: flex; justify-content: space-between; gap: 16px; margin: 18px 2px 0; padding-top: 12px; border-top: 1px solid #dfe8e3; color: #687d74; font-size: 11px; line-height: 1.6; }
 .error-message { position: fixed; right: 20px; bottom: 20px; z-index: 2000; max-width: min(480px, calc(100vw - 40px)); padding: 13px 16px; border: 1px solid #f1c3b9; border-radius: 9px; background: #fff6f3; color: #9d4030; box-shadow: 0 8px 24px rgba(64,31,20,.14); font-size: 12px; }
@@ -185,7 +196,7 @@ h1 span { color: #ff9a4c; font-family: Georgia, serif; font-weight: 400; font-st
   .pie-grid { grid-template-columns: 1fr; }
   .lower-grid { grid-template-columns: minmax(0, 1.35fr) minmax(280px, .85fr); }
   .map-filter-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #map { height: 360px; }
+  #map { min-height: 360px; }
 }
 
 @media (max-width: 720px) {
@@ -212,7 +223,7 @@ h1 span { color: #ff9a4c; font-family: Georgia, serif; font-weight: 400; font-st
   .map-heading { align-items: flex-start; }
   .year-strip { margin: -8px 0 15px; }
   .year-chip { flex-basis: 84px; }
-  #map { height: 350px; }
+  #map { flex: 0 0 350px; height: 350px; min-height: 350px; }
   .map-hint { display: none; }
   .page-footer { flex-direction: column; gap: 4px; }
 }
